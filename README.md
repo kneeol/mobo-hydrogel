@@ -9,7 +9,7 @@ The experiments are emulated with physically-motivated synthetic functions, not 
 Work in progress.
 
 - [x] Environment setup
-- [ ] Single-objective BO warm-up
+- [x] Single-objective BO warm-up
 - [ ] Synthetic hydrogel emulator
 - [ ] Multi-objective BO loop (qLogNEHVI)
 - [ ] Random search baseline and hypervolume comparison
