@@ -11,7 +11,7 @@ Work in progress.
 - [x] Environment setup
 - [x] Single-objective BO warm-up
 - [x] Synthetic hydrogel emulator
-- [ ] Multi-objective BO loop (qLogNEHVI)
+- [x] Multi-objective BO loop (qLogNEHVI)
 - [ ] Random search baseline and hypervolume comparison
 - [ ] Results and plots
 
