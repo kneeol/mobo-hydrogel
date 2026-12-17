@@ -48,6 +48,10 @@ The resulting Pareto front has two branches in formulation space: no crosslinker
 - With the chosen reference point, MOBO under-explored the longest-release end of the front within 20 iterations; a lower injectability reference point or a larger budget would likely extend coverage there.
 - Results are averaged over 5 seeds only.
 
+## Acknowledgments
+
+This project was built with Claude (Anthropic) as a tutor and coding assistant. Claude helped scope the project and plan it in stages, explained the underlying concepts (Gaussian processes, acquisition functions, Pareto dominance, hypervolume), suggested the functional forms and parameter values for the emulator, and provided code templates with explanations, particularly for the later multi-objective and benchmarking sections. I made the design decisions (input ranges, direction of each effect, reference point), ran and checked every notebook, and investigated the results.
+
 ## Environment
 
 - Python 3.11
