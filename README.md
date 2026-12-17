@@ -2,37 +2,61 @@
 
 A small portfolio project applying multi-objective Bayesian optimization (MOBO) to a simulated formulation problem: tuning an injectable, thermoresponsive hydrogel for local drug delivery.
 
-The experiments are emulated with physically-motivated synthetic functions, not real lab data. The goal is to demonstrate the MOBO workflow, not to make claims about any real hydrogel system.
+The experiments are emulated with physically motivated synthetic functions, not real lab data. The goal is to demonstrate the MOBO workflow, not to make claims about any real hydrogel system.
 
-## Status
+## Headline result
 
-Work in progress.
+After 26 experiments, MOBO reached **95.8 ± 0.3%** of the maximum achievable hypervolume, compared with **86.0 ± 2.2%** for random search (mean ± std over 5 seeds). With 4× the budget (106 experiments), random search matched MOBO's 26-experiment result in only 1 of 5 seeds.
 
-- [x] Environment setup
-- [x] Single-objective BO warm-up
-- [x] Synthetic hydrogel emulator
-- [x] Multi-objective BO loop (qLogNEHVI)
-- [ ] Random search baseline and hypervolume comparison
-- [ ] Results and plots
+![MOBO vs random search](figures/benchmark_bo_vs_random.png)
 
 ## Problem setup
 
-- **Design variables:** polymer concentration (wt%), crosslinker concentration (wt%)
-- **Objectives:** drug release duration (maximize), injectability (maximize)
-- **Method:** Gaussian process surrogate with expected hypervolume improvement, built directly in BoTorch
-- **Baseline:** random search with the same experiment budget
+- **Design variables:** polymer concentration (15 to 30 wt%), crosslinker concentration (0 to 3 wt%)
+- **Objectives (both maximized):** drug release duration (h), injectability score (0 to 100)
+- **Tradeoff:** denser, more crosslinked gels hold the drug longer but are harder to inject
+- **Method:** one Gaussian process per objective, with qLogNEHVI (noisy expected hypervolume improvement), built directly in BoTorch
+- **Baseline:** random search from the same 6 initial formulations
+- **Metric:** hypervolume of the true objectives of all formulations tested, relative to a reference point of (13 h, 15)
+
+## Emulator
+
+The two objectives are built from simple shapes chosen for physically plausible trends:
+
+- **Release duration** increases with polymer concentration with diminishing returns, and has a crosslinker "sweet spot" that depends on the crosslinker-to-polymer ratio (too little crosslinker under-reinforces the network, too much makes it brittle). This ratio is an interaction between the two inputs.
+- **Injectability** falls with polymer concentration, faster at high concentration, and falls steadily with crosslinker.
+- Measurements include Gaussian noise (2 h for release, 3 points for injectability).
+
+The resulting Pareto front has two branches in formulation space: no crosslinker at low polymer (high injectability) and crosslinker just below the sweet spot at higher polymer (long release). MOBO found both without being told.
+
+![Formulations tested by MOBO](figures/mobo_pareto_front.png)
+
+## Repository
+
+| File | Contents |
+|---|---|
+| `01_single_objective.ipynb` | Warm-up: single-objective BO on the noisy Branin benchmark, plus experiments breaking the loop on purpose |
+| `02_hydrogel_emulator.ipynb` | Design and checks of the emulator, and the true Pareto front |
+| `emulator.py` | The emulator as an importable module |
+| `03_mobo.ipynb` | One MOBO run, step by step, with plots of where it sampled |
+| `04_benchmark.ipynb` | MOBO vs random search over 5 seeds, and the headline numbers |
+
+## Limitations
+
+- The emulator is synthetic. Parameter values give plausible trends but are not fitted to experimental data, and real formulations depend on more factors (temperature, drug type, salt content).
+- The maximum hypervolume is estimated from 5000 random formulations, so percentages are slightly optimistic. This affects both methods equally.
+- With the chosen reference point, MOBO under-explored the longest-release end of the front within 20 iterations; a lower injectability reference point or a larger budget would likely extend coverage there.
+- Results are averaged over 5 seeds only.
 
 ## Environment
 
 - Python 3.11
-- torch 2.15.0
-- gpytorch 1.15.2
-- botorch 0.18.1
+- torch 2.15.0, gpytorch 1.15.2, botorch 0.18.1
 
 ## Setup
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install botorch matplotlib jupyter
+pip install -r requirements.txt
 ```

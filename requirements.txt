@@ -1,0 +1,5 @@
+torch==2.15.0
+gpytorch==1.15.2
+botorch==0.18.1
+matplotlib
+jupyter

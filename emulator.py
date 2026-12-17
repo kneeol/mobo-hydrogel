@@ -15,7 +15,6 @@ bounds = torch.tensor([
     [30, 3],    # upper bounds
 ], dtype=dtype)
 
-print(bounds, bounds.shape)
 
 # --- Release duration parameters (chosen for plausible trends, not fitted) ---
 P_MIN, P_MAX = 15.0, 30.0
