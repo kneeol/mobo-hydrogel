@@ -8,7 +8,6 @@ import torch
 
 dtype = torch.double
 
-# ---- paste here: ----
 # columns: [polymer wt%, crosslinker wt%]
 bounds = torch.tensor([
     [15, 0],    # lower bounds
@@ -20,7 +19,7 @@ bounds = torch.tensor([
 P_MIN, P_MAX = 15.0, 30.0
 K_POLY  = 3.5    # polymer saturation rate: ~83% of effect reached by mid-range
 FLOOR   = 0.33   # 15 wt% gel releases ~1/3 as long as the densest gel
-R0      = 0.09   # crosslinker:polymer ratio at the sweet spot
+R0      = 0.09   # crosslinker: polymer ratio at the sweet spot
 W       = 0.05   # sweet-spot width in ratio units
 BOOST   = 0.6    # sweet spot extends release by up to 60%
 T_SCALE = 46.0   # hours; best formulation ≈ 72 h
@@ -33,7 +32,7 @@ def release_duration(X):
     p_n = (p - P_MIN) / (P_MAX - P_MIN)
     polymer_term = FLOOR + (1 - FLOOR) * (1 - torch.exp(-K_POLY * p_n))
 
-    # 2. crosslinker effect: sweet spot in the crosslinker:polymer ratio
+    # 2. crosslinker effect: sweet spot in the crosslinker: polymer ratio
     r = c / p
     crosslink_term = 1 + BOOST * torch.exp(-((r - R0) / W) ** 2)
 
