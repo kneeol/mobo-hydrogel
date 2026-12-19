@@ -47,6 +47,7 @@ The resulting Pareto front has two branches in formulation space: no crosslinker
 - The maximum hypervolume is estimated from 5000 random formulations, so percentages are slightly optimistic. This affects both methods equally.
 - With the chosen reference point, MOBO under-explored the longest-release end of the front within 20 iterations; a lower injectability reference point or a larger budget would likely extend coverage there.
 - Results are averaged over 5 seeds only.
+- Random search results reproduce exactly from the seeds. BO results can differ slightly across machines (about ±0.1 to 0.2 percentage points) because of floating-point differences in GP fitting and acquisition optimization.
 
 ## Acknowledgments
 
