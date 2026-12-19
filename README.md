@@ -31,6 +31,7 @@ The resulting Pareto front has two branches in formulation space: no crosslinker
 
 ![Formulations tested by MOBO](figures/mobo_pareto_front.png)
 
+
 ## Repository
 
 | File | Contents |
@@ -38,6 +39,7 @@ The resulting Pareto front has two branches in formulation space: no crosslinker
 | `01_single_objective.ipynb` | Warm-up: single-objective BO on the noisy Branin benchmark, plus experiments breaking the loop on purpose |
 | `02_hydrogel_emulator.ipynb` | Design and checks of the emulator, and the true Pareto front |
 | `emulator.py` | The emulator as an importable module |
+| `sanity.py` | Environment check: prints the installed torch, gpytorch, and BoTorch versions |
 | `03_mobo.ipynb` | One MOBO run, step by step, with plots of where it sampled |
 | `04_benchmark.ipynb` | MOBO vs random search over 5 seeds, and the headline numbers |
 
